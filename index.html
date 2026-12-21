@@ -1,1 +1,250 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colder World | سینما و گیم</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-color: #c9d1d9;
+            --card-bg: #161b22;
+            --accent-color: #00ffff;
+            --accent-glow: rgba(0, 255, 255, 0.3);
+            --input-bg: #21262d;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f6f8fa;
+            --text-color: #24292e;
+            --card-bg: #ffffff;
+            --accent-color: #0366d6;
+            --accent-glow: rgba(3, 102, 214, 0.3);
+            --input-bg: #eaeef2;
+        }
+
+        [data-theme="bluelock"] {
+            --bg-color: #050b14;
+            --text-color: #e0fbfc;
+            --card-bg: #0b192c;
+            --accent-color: #00df81;
+            --accent-glow: rgba(0, 223, 129, 0.4);
+            --input-bg: #132743;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--accent-glow);
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--accent-color);
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 300px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--accent-glow);
+            background: var(--input-bg);
+            color: var(--text-color);
+            outline: none;
+            font-family: Tahoma;
+        }
+
+        .settings-btn {
+            background: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .settings-btn:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        /* پنل تنظیمات (مودال) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; right: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid var(--accent-color);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .modal-content h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+
+        .theme-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .theme-options button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            width: 100%;
+            padding: 8px;
+            background: #ff4757;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 1px solid var(--accent-glow);
+            transition: 0.3s;
+        }
+
+        .card h2 {
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Colder World ⚡</h1>
+        
+        <!-- بخش جستجو -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="جستجو در مقالات و گیم‌ها..." onkeyup="searchCards()">
+        </div>
+
+        <!-- دکمه تنظیمات -->
+        <button class="settings-btn" onclick="toggleSettings(true)">⚙️ تنظیمات</button>
+    </header>
+
+    <!-- پنل تنظیمات -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <h3>تنظیمات و شخصی‌سازی</h3>
+            <p>انتخاب تم ظاهری سایت:</p>
+            <div class="theme-options">
+                <button onclick="setTheme('dark')" style="background:#0d1117; color:#c9d1d9; border:1px solid #333;">🌙 دارک</button>
+                <button onclick="setTheme('light')" style="background:#f6f8fa; color:#24292e; border:1px solid #ccc;">☀️ لایت</button>
+                <button onclick="setTheme('bluelock')" style="background:#00df81; color:#050b14;">⚽ بلو لاک</button>
+            </div>
+            <button class="close-modal" onclick="toggleSettings(false)">بستن</button>
+        </div>
+    </div>
+
+    <!-- بخش کارت‌ها -->
+    <div class="container" id="cardsContainer">
+        <div class="card" data-title="سینما فیلم انیمه بلو لاک">
+            <h2>🎬 سینما (Cinema Hub)</h2>
+            <p>نقد و بررسی فیلم‌ها، انیمه‌ها (مثل بلو لاک) و آثار برتر دنیای سینما با چاشنی تحلیلی.</p>
+        </div>
+        <div class="card" data-title="گیمینگ بازی fc 27 پلی استیشن تاکتیک">
+            <h2>🎮 گیمینگ (Gaming Hub)</h2>
+            <p>اخبار روز بازی‌ها (FC 27)، تاکتیک‌های فوتبال مجازی و دنیای پلی‌استیشن ۵ (ColdMan_CM10).</p>
+        </div>
+    </div>
+
+    <script>
+        // باز و بسته کردن پنل تنظیمات
+        function toggleSettings(open) {
+            document.getElementById('settingsModal').style.display = open ? 'flex' : 'none';
+        }
+
+        // تغییر تم و ذخیره در حافظه مرورگر
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+            }
+            toggleSettings(false);
+        }
+
+        // بارگذاری تم ذخیره شده
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            setTheme(savedTheme);
+        }
+
+        // قابلیت جستجو بین کارت‌ها
+        function searchCards() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                let title = card.getAttribute('data-title').toLowerCase();
+                if (title.includes(input)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
