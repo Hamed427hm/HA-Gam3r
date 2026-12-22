@@ -938,3 +938,516 @@ function loadUrl() {
         <!-- فریم نمایش مرورگر -->
         <div style="margin-top: 15px;">
             <iframe id="webFrame" class
+                
+html_content = r'''<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colder World</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#121212;--surface:#1e1e1e;--text:#e0e0e0;--accent:#00adb5;--accent2:#ff2e63;
+  --border:#333;--card:#252525;--nav:#1a1a2e;
+}
+[data-theme="light"]{
+  --bg:#f5f5f5;--surface:#fff;--text:#222;--accent:#0077b6;--accent2:#e63946;
+  --border:#ccc;--card:#fff;--nav:#e8e8e8;
+}
+[data-theme="blue"]{
+  --bg:#0a1931;--surface:#185adb;--text:#dfe6ee;--accent:#00adb5;--accent2:#ff2e63;
+  --border:#3a506b;--card:#0f2547;--nav:#0a1931;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--text);transition:all .3s;min-height:100vh;}
+body[data-font="tahoma"] *{font-family:Tahoma,sans-serif!important;}
+body[data-font="mono"] *{font-family:'Courier New',monospace!important;}
+body[data-font="vazir"] *{font-family:'Vazirmatn',sans-serif!important;}
+
+/* NAV */
+nav{background:var(--nav);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:100;}
+nav .logo{font-size:1.4em;font-weight:bold;color:var(--accent);cursor:pointer;}
+nav .tabs{display:flex;gap:4px;flex-wrap:wrap;}
+nav .tabs button{background:transparent;color:var(--text);border:1px solid var(--border);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.9em;transition:.2s;}
+nav .tabs button:hover,nav .tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+nav .controls{display:flex;gap:8px;align-items:center;}
+nav .controls button{background:transparent;color:var(--text);border:1px solid var(--border);padding:5px 10px;border-radius:5px;cursor:pointer;font-size:.85em;}
+nav .controls select{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:4px 8px;border-radius:5px;}
+
+/* NEWS TICKER */
+.ticker-wrap{background:var(--accent2);color:#fff;overflow:hidden;white-space:nowrap;height:32px;display:flex;align-items:center;}
+.ticker-label{background:var(--accent2);padding:0 15px;font-weight:bold;font-size:.85em;z-index:2;flex-shrink:0;}
+.ticker-content{display:inline-block;animation:tickerScroll 30s linear infinite;font-size:.9em;padding-left:100%;}
+@keyframes tickerScroll{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+[dir="rtl"] .ticker-content{animation:tickerScrollRTL 30s linear infinite;}
+@keyframes tickerScrollRTL{0%{transform:translateX(100%);}100%{transform:translateX(-100%);}}
+
+/* MAIN */
+.main-content{max-width:1100px;margin:0 auto;padding:20px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+h2{color:var(--accent);margin-bottom:15px;border-bottom:1px solid var(--border);padding-bottom:8px;}
+
+/* NEWS */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px;}
+.news-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:15px;transition:.3s;}
+.news-card:hover{transform:translateY(-3px);box-shadow:0 4px 15px rgba(0,173,181,.3);}
+.news-card h3{color:var(--accent);margin-bottom:8px;font-size:1.05em;}
+.news-card p{font-size:.9em;line-height:1.7;}
+.news-card .date{font-size:.75em;color:gray;margin-top:8px;}
+
+/* CINEMA */
+.video-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;}
+.video-container iframe{width:100%;height:220px;border:none;border-radius:8px;}
+
+/* SNAKE */
+#snakeCanvas{border:2px solid var(--accent);border-radius:8px;display:block;margin:0 auto;background:#111;}
+#snakeScore{text-align:center;font-size:1.2em;margin:10px 0;color:var(--accent);}
+.snake-controls{text-align:center;margin:10px 0;}
+.snake-controls button{background:var(--accent);color:#fff;border:none;padding:8px 18px;margin:0 5px;border-radius:6px;cursor:pointer;font-size:1em;}
+
+/* BROWSER TAB */
+.search-box{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.search-box input{flex:1;padding:10px 15px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:1em;min-width:200px;}
+.search-box button{background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:1em;}
+.url-loader{margin-top:15px;}
+.url-loader input{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);margin-bottom:10px;}
+.url-loader iframe{width:100%;height:500px;border:1px solid var(--border);border-radius:8px;}
+.limitation-note{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:15px;margin:15px 0;font-size:.9em;line-height:1.8;}
+
+/* AI CHAT */
+.chat-container{max-width:600px;margin:0 auto;}
+.chat-window{background:var(--card);border:1px solid var(--border);border-radius:12px;height:400px;overflow-y:auto;padding:15px;margin-bottom:10px;}
+.chat-msg{margin-bottom:12px;display:flex;gap:8px;}
+.chat-msg.user{flex-direction:row-reverse;}
+.chat-msg .bubble{padding:10px 15px;border-radius:12px;max-width:80%;font-size:.9em;line-height:1.6;}
+.chat-msg.bot .bubble{background:var(--surface);border:1px solid var(--border);}
+.chat-msg.user .bubble{background:var(--accent);color:#fff;}
+.chat-input{display:flex;gap:8px;}
+.chat-input input{flex:1;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);}
+.chat-input button{background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;}
+
+/* DOWNLOADS */
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px;}
+.dl-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center;transition:.3s;}
+.dl-card:hover{transform:scale(1.03);}
+.dl-card a{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:8px 20px;border-radius:6px;text-decoration:none;}
+
+/* SETTINGS MODAL */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:200;justify-content:center;align-items:center;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:25px;max-width:420px;width:90%;}
+.modal h3{margin-bottom:15px;color:var(--accent);}
+.modal .setting-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:8px 0;border-bottom:1px solid var(--border);}
+.modal .setting-row label{font-size:.95em;}
+.modal .setting-row select{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:5px 10px;border-radius:5px;}
+.modal button.close-btn{display:block;margin:15px auto 0;background:var(--accent2);color:#fff;border:none;padding:8px 25px;border-radius:6px;cursor:pointer;}
+</style>
+</head>
+<body data-theme="dark" data-font="vazir">
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="switchTab('news')">🌍 Colder World</div>
+  <div class="tabs" id="tabButtons">
+    <button class="active" onclick="switchTab('news')" data-fa="اخبار" data-en="News">اخبار</button>
+    <button onclick="switchTab('cinema')" data-fa="سینما" data-en="Cinema">سینما</button>
+    <button onclick="switchTab('snake')" data-fa="بازی مار" data-en="Snake">بازی مار</button>
+    <button onclick="switchTab('browser')" data-fa="مرورگر" data-en="Browser">مرورگر</button>
+    <button onclick="switchTab('ai')" data-fa="دستیار هوش" data-en="AI Chat">دستیار هوش</button>
+    <button onclick="switchTab('downloads')" data-fa="دانلود" data-en="Downloads">دانلود</button>
+  </div>
+  <div class="controls">
+    <select id="themeSelect" onchange="setTheme(this.value)">
+      <option value="dark">🌙 Dark</option>
+      <option value="light">☀️ Light</option>
+      <option value="blue">🔵 Lock</option>
+    </select>
+    <select id="fontSelect" onchange="setFont(this.value)">
+      <option value="vazir">وزیرمتن</option>
+      <option value="tahoma">Tahoma</option>
+      <option value="mono">Mono</option>
+    </select>
+    <select id="langSelect" onchange="setLang(this.value)">
+      <option value="fa">فارسی</option>
+      <option value="en">English</option>
+    </select>
+    <button onclick="openSettings()">⚙️</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <span class="ticker-label" id="tickerLabel">📰 داغ</span>
+  <div class="ticker-content" id="tickerContent">
+    به سایت Colder World خوش آمدید! | تازه‌ترین اخبار فناوری و سرگرمی | بازی مار کلاسیک | بخش دانلود مرکز | چت هوش مصنوعی | مرورگر داخلی | به‌زودی اپلیکیشن موبایل | Colder World - Technology & Entertainment
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+<!-- TAB 1: NEWS -->
+<div class="tab-panel active" id="tab-news">
+  <h2 id="h-news" data-fa="اخبار زنده و آرشیو" data-en="Live News & Archive">اخبار زنده و آرشیو</h2>
+  <div class="news-grid" id="newsGrid"></div>
+  <div style="margin-top:20px;">
+    <h3 id="h-archive" data-fa="آرشیو اخبار" data-en="News Archive">آرشیو اخبار</h3>
+    <input type="text" id="archiveSearch" placeholder="جستجو در آرشیو..." oninput="filterArchive()" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);margin:10px 0;">
+    <div id="archiveGrid" class="news-grid"></div>
+  </div>
+</div>
+
+<!-- TAB 2: CINEMA -->
+<div class="tab-panel" id="tab-cinema">
+  <h2 id="h-cinema" data-fa="سینما و ویدیو" data-en="Cinema & Video">سینما و ویدیو</h2>
+  <div class="video-container" id="videoContainer">
+    <div>
+      <iframe src="https://www.aparat.com/embed/o0cvn01?data[rndsub]=thumbs&data[skindir]=0&data[showsearch]=false&data[shuffle]=false" allowfullscreen></iframe>
+      <p style="text-align:center;margin-top:5px;font-size:.85em;">ویدیو ۱ - aparat</p>
+    </div>
+    <div>
+      <iframe src="https://www.aparat.com/embed/o0cvn01?data[rndsub]=thumbs" allowfullscreen></iframe>
+      <p style="text-align:center;margin-top:5px;font-size:.85em;">ویدیو ۲ - aparat</p>
+    </div>
+    <div>
+      <iframe src="https://www.aparat.com/embed/o0cvn01" allowfullscreen></iframe>
+      <p style="text-align:center;margin-top:5px;font-size:.85em;">ویدیو ۳ - aparat</p>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: SNAKE -->
+<div class="tab-panel" id="tab-snake">
+  <h2 id="h-snake" data-fa="بازی مار کلاسیک" data-en="Classic Snake Game">بازی مار کلاسیک</h2>
+  <div id="snakeScore">امتیاز: <span id="scoreVal">0</span></div>
+  <canvas id="snakeCanvas" width="400" height="400"></canvas>
+  <div class="snake-controls">
+    <button onclick="startSnake()">▶ شروع</button>
+    <button onclick="pauseSnake()">⏸ توقف</button>
+    <button onclick="changeDir('ArrowUp')">↑</button>
+    <button onclick="changeDir('ArrowDown')">↓</button>
+    <button onclick="changeDir('ArrowLeft')">←</button>
+    <button onclick="changeDir('ArrowRight')">→</button>
+  </div>
+  <p style="text-align:center;margin-top:8px;font-size:.85em;" id="snakeHint" data-fa="از کلیدهای جهت‌نما استفاده کنید" data-en="Use arrow keys to play">از کلیدهای جهت‌نما استفاده کنید</p>
+</div>
+
+<!-- TAB 4: BROWSER -->
+<div class="tab-panel" id="tab-browser">
+  <h2 id="h-browser" data-fa="جستجو و مرورگر" data-en="Search & Browser">جستجو و مرورگر</h2>
+  <div class="search-box">
+    <input type="text" id="googleSearch" placeholder="جستجو در گوگل...">
+    <button onclick="doGoogleSearch()">🔍 جستجو</button>
+  </div>
+  <div class="url-loader">
+    <input type="text" id="urlInput" placeholder="آدرس سایت را وارد کنید (مثلا https://example.com)">
+    <button onclick="loadURL()" style="background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;margin-bottom:10px;">🌐 بارگذاری</button>
+    <iframe id="browserFrame" src="about:blank"></iframe>
+  </div>
+  <div class="limitation-note" id="limitNote">
+    ⚠️ <strong>توجه:</strong> گوگل و بسیاری از سایت‌ها به دلیل سیاست‌های امنیتی (X-Frame-Options) اجازه بارگذاری در iframe را نمی‌دهند. جستجوی گوگل در تب جداگانه باز می‌شود. برای سایت‌های محدود نشده، از بخش URL بالا استفاده کنید.
+  </div>
+</div>
+
+<!-- TAB 5: AI CHAT -->
+<div class="tab-panel" id="tab-ai">
+  <h2 id="h-ai" data-fa="دستیار هوش مصنوعی" data-en="AI Assistant">دستیار هوش مصنوعی</h2>
+  <div class="chat-container">
+    <div class="chat-window" id="chatWindow"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="پیام خود را بنویسید..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">ارسال</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 6: DOWNLOADS -->
+<div class="tab-panel" id="tab-downloads">
+  <h2 id="h-downloads" data-fa="مرکز دانلود" data-en="Download Center">مرکز دانلود</h2>
+  <div class="dl-grid" id="dlGrid"></div>
+</div>
+
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <h3>⚙️ تنظیمات</h3>
+    <div class="setting-row">
+      <label data-fa="پوسته" data-en="Theme">پوسته</label>
+      <select onchange="setTheme(this.value)">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="blue">Blue Lock</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label data-fa="فونت" data-en="Font">فونت</label>
+      <select onchange="setFont(this.value)">
+        <option value="vazir">وزیرمتن</option>
+        <option value="tahoma">Tahoma</option>
+        <option value="mono">Monospace</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label data-fa="زبان" data-en="Language">زبان</label>
+      <select onchange="setLang(this.value)">
+        <option value="fa">فارسی</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <button class="close-btn" onclick="closeSettings()">بستن</button>
+  </div>
+</div>
+
+<script>
+/* ============ GLOBALS ============ */
+let currentLang = 'fa';
+let currentTheme = 'dark';
+let snakeInterval = null;
+let snakeDirection = {x:20,y:0};
+let snakeFood = null;
+let snakeBody = [];
+let snakeScoreVal = 0;
+let snakeGameOver = false;
+const GRID = 20;
+const CANVAS_W = 400, CANVAS_H = 400;
+
+/* ============ THEME / FONT / LANG ============ */
+function setTheme(t) {
+  currentTheme = t;
+  document.body.setAttribute('data-theme', t);
+  document.getElementById('themeSelect').value = t;
+  document.querySelectorAll('.modal select').forEach(s => {
+    if(s.closest('.setting-row')?.querySelector('label[data-fa="پوسته"]')) s.value = t;
+  });
+}
+function setFont(f) {
+  document.body.setAttribute('data-font', f);
+  document.getElementById('fontSelect').value = f;
+}
+function setLang(l) {
+  currentLang = l;
+  document.getElementById('langSelect').value = l;
+  document.documentElement.dir = (l === 'fa') ? 'rtl' : 'ltr';
+  document.documentElement.lang = l;
+  /* update all data-fa/data-en elements */
+  document.querySelectorAll('[data-fa][data-en]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + l);
+  });
+  /* update placeholders */
+  const placeholders = {
+    'fa':{archiveSearch:'جستجو در آرشیو...',googleSearch:'جستجو در گوگل...',urlInput:'آدرس سایت...',chatInput:'پیام خود را بنویسید...'},
+    'en':{archiveSearch:'Search archive...',googleSearch:'Search Google...',urlInput:'Enter URL...',chatInput:'Type your message...'}
+  };
+  for (const [id,txt] of Object.entries(placeholders[l])) {
+    const el = document.getElementById(id);
+    if (el) el.placeholder = txt;
+  }
+}
+
+/* ============ TAB SWITCHING ============ */
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#tabButtons button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  const btn = document.querySelector('#tabButtons button[onclick*="' + id + '"]');
+  if (btn) btn.classList.add('active');
+}
+
+/* ============ NEWS DATA ============ */
+const newsData = [
+  {fa:{title:'رونمایی از Colder World',body:'سایت Colder World با طراحی مدرن و امکانات متعدد راه‌اندازی شد.',date:'۱۴۰۳/۰۳/۱۵'},
+   en:{title:'Colder World Launches',body:'Colder World site launched with modern design.',date:'2024-06-04'}},
+  {fa:{title:'ابزارهای جدید فناوری',body:'معرفی ابزارهای جدید برای وب‌گردی و سرگرمی.',date:'۱۴۰۳/۰۳/۱۰'},
+   en:{title:'New Tech Tools',body:'New tools for browsing and entertainment introduced.',date:'2024-05-30'}},
+  {fa:{title:'به‌روزرسانی بازی مار',body:'نسخه بهبود یافته بازی مار کلاسیک در دسترس است.',date:'۱۴۰۳/۰۳/۰۵'},
+   en:{title:'Snake Game Update',body:'Improved classic snake game now available.',date:'2024-05-25'}},
+];
+const archiveData = [
+  {fa:{title:'آرشیو ۱',body:'خبر آرشیو شده شماره یک',date:'۱۴۰۳/۰۲/۰۱'},
+   en:{title:'Archive 1',body:'Archived news item 1',date:'2024-04-20'}},
+  {fa:{title:'آرشیو ۲',body:'خبر آرشیو شده شماره دو',date:'۱۴۰۳/۰۲/۱۵'},
+   en:{title:'Archive 2',body:'Archived news item 2',date:'2024-05-05'}},
+  {fa:{title:'آرشیو ۳',body:'خبر آرشیو شده شماره سه',date:'۱۴۰۳/۰۱/۲۰'},
+   en:{title:'Archive 3',body:'Archived news item 3',date:'2024-04-10'}},
+];
+
+function renderNews() {
+  const g = document.getElementById('newsGrid');
+  const a = document.getElementById('archiveGrid');
+  g.innerHTML = '';
+  a.innerHTML = '';
+  newsData.forEach(n => {
+    const d = n[currentLang];
+    const card = document.createElement('div');
+    card.className = 'news-card';
+    card.innerHTML = '<h3>' + d.title + '</h3><p>' + d.body + '</p><div class="date">' + d.date + '</div>';
+    g.appendChild(card);
+  });
+  archiveData.forEach(n => {
+    const d = n[currentLang];
+    const card = document.createElement('div');
+    card.className = 'news-card';
+    card.innerHTML = '<h3>' + d.title + '</h3><p>' + d.body + '</p><div class="date">' + d.date + '</div>';
+    a.appendChild(card);
+  });
+}
+
+function filterArchive() {
+  const q = document.getElementById('archiveSearch').value.trim().toLowerCase();
+  const cards = document.querySelectorAll('#archiveGrid .news-card');
+  cards.forEach(c => {
+    c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+/* ============ DOWNLOADS DATA ============ */
+const downloadsData = [
+  {fa:{name:'مرورگر فایرفاکس',url:'https://www.firefox.com/fa/'},en:{name:'Firefox Browser',url:'https://www.firefox.com/'}},
+  {fa:{name:'کروم',url:'https://www.google.com/chrome/'},en:{name:'Chrome',url:'https://www.google.com/chrome/'}},
+  {fa:{name:'تلگرام',url:'https://telegram.org/'},en:{name:'Telegram',url:'https://telegram.org/'}},
+  {fa:{name:'VS Code',url:'https://code.visualstudio.com/'},en:{name:'VS Code',url:'https://code.visualstudio.com/'}},
+];
+
+function renderDownloads() {
+  const g = document.getElementById('dlGrid');
+  g.innerHTML = '';
+  downloadsData.forEach(d => {
+    const info = d[currentLang];
+    const card = document.createElement('div');
+    card.className = 'dl-card';
+    card.innerHTML = '<h3>' + info.name + '</h3><a href="' + info.url + '" target="_blank">دانلود</a>';
+    g.appendChild(card);
+  });
+}
+
+/* ============ AI CHAT (RULE-BASED) ============ */
+const botResponses = [
+  {keys:['سلام','hi','hello'],resp:{fa:'سلام! خوش آمدید به Colder World',en:'Hello! Welcome to Colder World'}},
+  {keys:['ساعت','time'],resp:{fa:'متاسفانه من ساعت را نشان نمیدهم',en:'Sorry, I cannot show time.'}},
+  {keys:['بازی','game','مار'],resp:{fa:'به بخش بازی مار بروید و لذت ببرید!',en:'Go to the Snake game tab and enjoy!'}},
+  {keys:['اخبار','news'],resp:{fa:'بخش اخبار برای آخرین اخبار است',en:'The News tab has the latest updates.'}},
+];
+
+function getBotResponse(msg) {
+  const lower = msg.toLowerCase();
+  for (const b of botResponses) {
+    if (b.keys.some(k => lower.includes(k))) return b.resp[currentLang];
+  }
+  const fallbacks = {
+    fa:'متاسفانه متوجه نشدم. دوباره تلاش کنید.',
+    en:'Sorry, I did not understand. Please try again.'
+  };
+  return fallbacks[currentLang];
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addChatMsg(msg, 'user');
+  const resp = getBotResponse(msg);
+  setTimeout(() => addChatMsg(resp, 'bot'), 400);
+  input.value = '';
+}
+
+function addChatMsg(text, sender) {
+  const win = document.getElementById('chatWindow');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + sender;
+  div.innerHTML = '<div class="bubble">' + text + '</div>';
+  win.appendChild(div);
+  win.scrollTop = win.scrollHeight;
+}
+
+/* ============ GOOGLE SEARCH & BROWSER ============ */
+function doGoogleSearch() {
+  const q = document.getElementById('googleSearch').value.trim();
+  if (!q) return;
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
+}
+function loadURL() {
+  const url = document.getElementById('urlInput').value.trim();
+  if (!url) return;
+  document.getElementById('browserFrame').src = url;
+}
+
+/* ============ SNAKE GAME ============ */
+const ctx = document.getElementById('snakeCanvas').getContext('2d');
+function drawSnake() {
+  ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--bg') || '#111';
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  /* food */
+  ctx.fillStyle = '#ff2e63';
+  ctx.fillRect(snakeFood.x, snakeFood.y, GRID, GRID);
+  /* snake */
+  ctx.fillStyle = '#00adb5';
+  snakeBody.forEach(seg => { ctx.fillRect(seg.x, seg.y, GRID - 1, GRID - 1); });
+}
+function placeFood() {
+  snakeFood = {
+    x: Math.floor(Math.random() * (CANVAS_W / GRID)) * GRID,
+    y: Math.floor(Math.random() * (CANVAS_H / GRID)) * GRID
+  };
+  /* avoid snake body */
+  for (const s of snakeBody) {
+    if (s.x === snakeFood.x && s.y === snakeFood.y) return placeFood();
+  }
+}
+function startSnake() {
+  snakeBody = [{x:200,y:200}];
+  snakeScoreVal = 0;
+  snakeGameOver = false;
+  document.getElementById('scoreVal').textContent = '0';
+  placeFood();
+  if (snakeInterval) clearInterval(snakeInterval);
+  snakeInterval = setInterval(moveSnake, 150);
+}
+function pauseSnake() {
+  if (snakeInterval) { clearInterval(snakeInterval); snakeInterval = null; }
+}
+function changeDir(key) {
+  if (key === 'ArrowUp' && snakeDirection.y === 0) snakeDirection = {x:0,y:-20};
+  if (key === 'ArrowDown' && snakeDirection.y === 0) snakeDirection = {x:0,y:20};
+  if (key === 'ArrowLeft' && snakeDirection.x === 0) snakeDirection = {x:-20,y:0};
+  if (key === 'ArrowRight' && snakeDirection.x === 0) snakeDirection = {x:20,y:0};
+}
+function moveSnake() {
+  if (snakeGameOver) return;
+  const head = {x:snakeBody[0].x + snakeDirection.x, y:snakeBody[0].y + snakeDirection.y};
+  /* collision check */
+  if (head.x < 0 || head.x >= CANVAS_W || head.y < 0 || head.y >= CANVAS_H || snakeBody.some(s => s.x === head.x && s.y === head.y)) {
+    snakeGameOver = true;
+    clearInterval(snakeInterval);
+    snakeInterval = null;
+    return;
+  }
+  snakeBody.unshift(head);
+  if (head.x === snakeFood.x && head.y === snakeFood.y) {
+    snakeScoreVal++;
+    document.getElementById('scoreVal').textContent = snakeScoreVal;
+    placeFood();
+  } else {
+    snakeBody.pop();
+  }
+  drawSnake();
+}
+
+document.addEventListener('keydown', e => changeDir(e.key));
+
+/* ============ INIT ============ */
+renderNews();
+renderDownloads();
+setLang('fa');
+placeFood();
+drawSnake();
+</script>
+</body>
+</html>''';
+
+with open('/mnt/data/index.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+print("File written:", len(html_content), "bytes")
