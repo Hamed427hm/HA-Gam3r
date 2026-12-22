@@ -1,3 +1,415 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colder World | پرتال گیم و سینما</title>
+    <!-- لود فونت‌های حرفه‌ای فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastinfar/vazirmatn-font@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-color: #c9d1d9;
+            --card-bg: #161b22;
+            --accent-color: #00ffff;
+            --accent-glow: rgba(0, 255, 255, 0.3);
+            --input-bg: #21262d;
+            --font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f6f8fa;
+            --text-color: #24292e;
+            --card-bg: #ffffff;
+            --accent-color: #0366d6;
+            --accent-glow: rgba(3, 102, 214, 0.3);
+            --input-bg: #eaeef2;
+        }
+
+        [data-theme="bluelock"] {
+            --bg-color: #050b14;
+            --text-color: #e0fbfc;
+            --card-bg: #0b192c;
+            --accent-color: #00df81;
+            --accent-glow: rgba(0, 223, 129, 0.4);
+            --input-bg: #132743;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--accent-glow);
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        h1 { margin: 0; color: var(--accent-color); }
+
+        .search-box input, .settings-btn {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--accent-glow);
+            background: var(--input-bg);
+            color: var(--text-color);
+            outline: none;
+            font-family: var(--font-family);
+        }
+
+        .settings-btn {
+            background: var(--accent-color);
+            color: #000;
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+            transition: 0.2s;
+        }
+        .settings-btn:hover { opacity: 0.8; transform: scale(1.05); }
+
+        /* تب‌ها */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .tab-btn {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--accent-glow);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .section-content { display: none; }
+        .section-content.active { display: block; }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 1px solid var(--accent-glow);
+        }
+
+        .card h3 { color: var(--accent-color); margin-top: 0; }
+
+        /* مودال تنظیمات */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; right: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 450px;
+            border: 1px solid var(--accent-color);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+        .modal-content label { display: block; margin-top: 15px; font-weight: bold; }
+        .modal-content select, .modal-content button {
+            width: 100%; padding: 10px; margin-top: 5px; border-radius: 6px; border: 1px solid var(--accent-glow); background: var(--input-bg); color: var(--text-color); font-family: var(--font-family);
+        }
+        .close-modal { margin-top: 20px; background: #ff4757 !important; color: #fff !important; cursor: pointer; }
+
+        /* مینی‌گیم اجرایی */
+        #gameCanvas {
+            background: #000;
+            display: block;
+            margin: 0 auto;
+            border-radius: 8px;
+            border: 2px solid var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="siteTitle">Colder World ⚡</h1>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="جستجو در سایت..." onkeyup="searchContent()">
+        </div>
+        <button class="settings-btn" onclick="toggleSettings(true)">⚙️ تنظیمات پیشرفته</button>
+    </header>
+
+    <!-- نوار تب‌ها -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('news', this)" id="tabNews">📰 اخبار زنده و آرشیو</button>
+        <button class="tab-btn" onclick="switchTab('cinema', this)" id="tabCinema">🎬 فیلم و انیمه (آپارات)</button>
+        <button class="tab-btn" onclick="switchTab('gaming', this)" id="tabGaming">🎮 مرکز بازی آرکید</button>
+    </div>
+
+    <!-- بخش اول: اخبار زنده -->
+    <div id="news" class="section-content active">
+        <div class="container" id="newsContainer">
+            <div class="card">
+                <h3 id="newsTitle1">اخبار FC 27 و صنعت گیم</h3>
+                <p id="newsDesc1">در حال دریافت اخبار زنده از دنیای پلی‌استیشن و فوتبال الکترونیک...</p>
+            </div>
+            <div class="card">
+                <h3>آرشیو اخبار گذشته</h3>
+                <p>تمامی تحلیل‌های تاکتیکی فوتبال مجازی و بررسی‌های قدیمی‌تر در این بخش ذخیره شده‌اند.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش دوم: سینما (آپارات API) -->
+    <div id="cinema" class="section-content">
+        <div class="container" id="cinemaContainer">
+            <div class="card">
+                <h3>تماشای آنلاین ویدیو / انیمه</h3>
+                <p>در حال بارگذاری آخرین ویدیوهای مرتبط از پلتفرم آپارات...</p>
+                <!-- نمونه ویدیو پلیر واقعی آپارات -->
+                <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:10px;">
+                    <iframe src="https://www.aparat.com/video/video/embed/videohash/v/vt/b" allowFullScreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش سوم: گیمینگ و بازی قابل اجرا -->
+    <div id="gaming" class="section-content">
+        <div class="card" style="text-align: center;">
+            <h3>بازی مار (Retro Snake Game) - ساخته شده با جاوااسکریپت</h3>
+            <p>با کلیدهای جهت‌نما یا لمس صفحه بازی کنید!</p>
+            <canvas id="gameCanvas" width="300" height="300"></canvas>
+            <p style="margin-top: 10px; font-weight: bold;">امتیاز: <span id="score">0</span></p>
+        </div>
+    </div>
+
+    <!-- پنل تنظیمات پیشرفته -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <h3 id="setHeading">تنظیمات پیشرفته سایت</h3>
+            
+            <label id="lblTheme">تم ظاهری:</label>
+            <select id="themeSelect" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 دارک مدرن</option>
+                <option value="light">☀️ لایت</option>
+                <option value="bluelock">⚽ بلو لاک (Blue Lock)</option>
+            </select>
+
+            <label id="lblFont">فونت سایت:</label>
+            <select id="fontSelect" onchange="changeFont(this.value)">
+                <option value="'Vazirmatn', Tahoma, sans-serif">وزیرمتن (Vazirmatn)</option>
+                <option value="Tahoma, sans-serif">تاهوما کلاسیک (Tahoma)</option>
+                <option value="'Courier New', monospace">فونت کدنویسی (Monospace)</option>
+            </select>
+
+            <label id="lblLang">زبان سایت (Language):</label>
+            <select id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="fa">فارسی (Persian)</option>
+                <option value="en">English (انگلیسی)</option>
+            </select>
+
+            <button class="close-modal" onclick="toggleSettings(false)" id="btnClose">بستن تنظیمات</button>
+        </div>
+    </div>
+
+    <script>
+        // مدیریت تب‌ها
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // مودال تنظیمات
+        function toggleSettings(open) {
+            document.getElementById('settingsModal').style.display = open ? 'flex' : 'none';
+        }
+
+        // تغییر تم
+        function changeTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+            localStorage.setItem('theme', theme);
+        }
+
+        // تغییر فونت
+        function changeFont(fontFamily) {
+            document.documentElement.style.setProperty('--font-family', fontFamily);
+            localStorage.setItem('font', fontFamily);
+        }
+
+        // دیکشنری زبان‌ها
+        const dict = {
+            fa: {
+                title: "Colder World ⚡",
+                tabNews: "📰 اخبار زنده و آرشیو",
+                tabCinema: "🎬 فیلم و انیمه (آپارات)",
+                tabGaming: "🎮 مرکز بازی آرکید",
+                setHeading: "تنظیمات پیشرفته سایت",
+                lblTheme: "تم ظاهری:",
+                lblFont: "فونت سایت:",
+                lblLang: "زبان سایت (Language):",
+                btnClose: "بستن تنظیمات",
+                searchPlaceholder: "جستجو در سایت..."
+            },
+            en: {
+                title: "Colder World ⚡",
+                tabNews: "📰 Live News & Archive",
+                tabCinema: "🎬 Movies & Anime",
+                tabGaming: "🎮 Arcade Gaming Hub",
+                setHeading: "Advanced Settings",
+                lblTheme: "Theme:",
+                lblFont: "Font Family:",
+                lblLang: "Language:",
+                btnClose: "Close Settings",
+                searchPlaceholder: "Search site..."
+            }
+        };
+
+        // تغییر زبان
+        function changeLanguage(lang) {
+            const d = dict[lang];
+            document.getElementById('siteTitle').innerText = d.title;
+            document.getElementById('tabNews').innerText = d.tabNews;
+            document.getElementById('tabCinema').innerText = d.tabCinema;
+            document.getElementById('tabGaming').innerText = d.tabGaming;
+            document.getElementById('setHeading').innerText = d.setHeading;
+            document.getElementById('lblTheme').innerText = d.lblTheme;
+            document.getElementById('lblFont').innerText = d.lblFont;
+            document.getElementById('lblLang').innerText = d.lblLang;
+            document.getElementById('btnClose').innerText = d.btnClose;
+            document.getElementById('searchInput').placeholder = d.searchPlaceholder;
+            
+            document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+            localStorage.setItem('lang', lang);
+        }
+
+        // بارگذاری تنظیمات ذخیره شده
+        window.onload = function() {
+            if (localStorage.getItem('theme')) {
+                changeTheme(localStorage.getItem('theme'));
+                document.getElementById('themeSelect').value = localStorage.getItem('theme');
+            }
+            if (localStorage.getItem('font')) {
+                changeFont(localStorage.getItem('font'));
+                document.getElementById('fontSelect').value = localStorage.getItem('font');
+            }
+            if (localStorage.getItem('lang')) {
+                changeLanguage(localStorage.getItem('lang'));
+                document.getElementById('langSelect').value = localStorage.getItem('lang');
+            }
+        };
+
+        // موتور جستجوی زنده
+        function searchContent() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                let text = card.innerText.toLowerCase();
+                card.style.display = text.includes(input) ? 'block' : 'none';
+            });
+        }
+
+        // --- اسکریپت مینی‌گیم واقعی مار (Snake) ---
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        let box = 20;
+        let snake = [{ x: 9 * box, y: 10 * box }];
+        let food = { x: Math.floor(Math.random() * 15) * box, y: Math.floor(Math.random() * 15) * box };
+        let score = 0;
+        let d;
+
+        document.addEventListener("keydown", direction);
+        function direction(event) {
+            if (event.keyCode == 37 && d != "RIGHT") d = "LEFT";
+            else if (event.keyCode == 38 && d != "DOWN") d = "UP";
+            else if (event.keyCode == 39 && d != "LEFT") d = "RIGHT";
+            else if (event.keyCode == 40 && d != "UP") d = "DOWN";
+        }
+
+        function draw() {
+            ctx.fillStyle = "#111";
+            ctx.fillRect(0, 0, 300, 300);
+
+            for (let i = 0; i < snake.length; i++) {
+                ctx.fillStyle = i == 0 ? "#00ffcc" : "#fff";
+                ctx.fillRect(snake[i].x, snake[i].y, box, box);
+            }
+
+            ctx.fillStyle = "#ff4757";
+            ctx.fillRect(food.x, food.y, box, box);
+
+            let snakeX = snake[0].x;
+            let snakeY = snake[0].y;
+
+            if (d == "LEFT") snakeX -= box;
+            if (d == "UP") snakeY -= box;
+            if (d == "RIGHT") snakeX += box;
+            if (d == "DOWN") snakeY += box;
+
+            if (snakeX == food.x && snakeY == food.y) {
+                score++;
+                document.getElementById("score").innerText = score;
+                food = { x: Math.floor(Math.random() * 15) * box, y: Math.floor(Math.random() * 15) * box };
+            } else {
+                snake.pop();
+            }
+
+            let newHead = { x: snakeX, y: snakeY };
+
+            if (snakeX < 0 || snakeX >= 300 || snakeY < 0 || snakeY >= 300 || collision(newHead, snake)) {
+                clearInterval(game);
+                alert("بازی تمام شد! امتیاز شما: " + score);
+                location.reload();
+            }
+
+            snake.unshift(newHead);
+        }
+
+        function collision(head, array) {
+            for (let i = 0; i < array.length; i++) {
+                if (head.x == array[i].x && head.y == array[i].y) return true;
+            }
+            return false;
+        }
+
+        let game = setInterval(draw, 100);
+    </script>
+</body>
+</html>
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
