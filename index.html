@@ -921,3 +921,20 @@ function loadUrl() {
     document.getElementById('webFrame').src = url;
 }
 <iframe id="webFrame" class="browser-frame" src="https://lite.duckduckgo.com/lite/"></iframe>
+
+<!-- بخش جداگانه: مرورگر و گوگل -->
+<div id="googleTab" class="section-content">
+    <div class="card">
+        <h3>🌐 جستجوگر و مرورگر گوگل Colder</h3>
+        <p>این بخش مستقیماً برای جستجوهای گوگلی و مشاهده سایت‌ها طراحی شده است:</p>
+        
+        <!-- کادر جستجوی هوشمند -->
+        <div class="browser-bar">
+            <input type="text" id="googleInput" placeholder="نام سایت یا عبارت مورد نظر را بنویسید..." onkeypress="if(event.key === 'Enter') searchWithGoogle()">
+            <button onclick="searchWithGoogle()">جستجو در گوگل</button>
+            <button onclick="loadDirect()" style="background: #444; color: #fff;">مرور مستقیم</button>
+        </div>
+
+        <!-- فریم نمایش مرورگر -->
+        <div style="margin-top: 15px;">
+            <iframe id="webFrame" class
