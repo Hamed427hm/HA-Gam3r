@@ -910,3 +910,14 @@
 
 </body>
 </html>
+
+// مرورگر داخلی (استفاده از DuckDuckGo به جای گوگل برای دور زدن محدودیت‌ها)
+function loadUrl() {
+    let url = document.getElementById('urlInput').value;
+    if(!url.startsWith('http')) {
+        // استفاده از نسخه سبک DuckDuckGo که اجازه نمایش در فریم رو میده
+        url = 'https://lite.duckduckgo.com/lite/?q=' + encodeURIComponent(url);
+    }
+    document.getElementById('webFrame').src = url;
+}
+<iframe id="webFrame" class="browser-frame" src="https://lite.duckduckgo.com/lite/"></iframe>
